@@ -1,0 +1,11 @@
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Journaux et lots de production (non versionnés)
+logs/
+data/new/
+# Les données et le modèle sont versionnés par DVC (voir dvc.yaml) :
+# DVC ajoute lui-même les fichiers .gitignore nécessaires.

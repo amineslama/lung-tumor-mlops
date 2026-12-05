@@ -1,0 +1,77 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: python -m src.generate_data
+    deps:
+    - path: src/generate_data.py
+      hash: md5
+      md5: f2a0787d900f87b914e9bbbff5412d4a
+      size: 2886
+      isexec: true
+    params:
+      params.yaml:
+        data.include_production: false
+        data.n_samples: 1000
+    outs:
+    - path: data/raw/lung_nodules.csv
+      hash: md5
+      md5: da67f4c3c32289ca4905385f35fe3793
+      size: 33673
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+    - path: data/raw/lung_nodules.csv
+      hash: md5
+      md5: da67f4c3c32289ca4905385f35fe3793
+      size: 33673
+    - path: src/validate_data.py
+      hash: md5
+      md5: 97035a579c0eb953d28c814928d07842
+      size: 1984
+      isexec: true
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 453d332555f06429ee19b5c68dc3566f
+      size: 72
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/raw/lung_nodules.csv
+      hash: md5
+      md5: da67f4c3c32289ca4905385f35fe3793
+      size: 33673
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 453d332555f06429ee19b5c68dc3566f
+      size: 72
+    - path: src/config.py
+      hash: md5
+      md5: c5c960612ed936d5778b58a3a61fb0e4
+      size: 658
+      isexec: true
+    - path: src/train.py
+      hash: md5
+      md5: 4882e95e18ebe121a36bc493c26a22cb
+      size: 3331
+      isexec: true
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.test_size: 0.2
+        model:
+          type: random_forest
+          n_estimators: 200
+          max_depth: 6
+        quality_gate:
+          min_recall: 0.8
+          min_accuracy: 0.8
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: a097b2a0abbf7027ba409b15344b459d
+      size: 1429954
+    - path: reports/metrics.json
+      hash: md5
+      md5: bd3ddb5cde74344ce865bd4f5cae5d30
+      size: 259

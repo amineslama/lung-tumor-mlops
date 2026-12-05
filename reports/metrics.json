@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.855,
+  "precision": 0.7333,
+  "recall": 0.8594,
+  "f1": 0.7914,
+  "roc_auc": 0.9285,
+  "vn": 116,
+  "fp": 20,
+  "fn": 9,
+  "vp": 55,
+  "model_type": "random_forest",
+  "n_train": 800,
+  "n_test": 200,
+  "trained_at": "2026-12-05 11:05 UTC"
+}

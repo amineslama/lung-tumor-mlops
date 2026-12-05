@@ -1,0 +1,4 @@
+# Outils de développement (pas dans l image Docker)
+-r requirements.txt
+pytest>=8.0
+dvc>=3.0
